@@ -21,9 +21,12 @@ function updateLaunchCountdown(){
 updateLaunchCountdown();
 setInterval(updateLaunchCountdown,1000);
 
+let wrongAttempts = 0;
+
 passcodeForm.addEventListener('submit', event => {
  event.preventDefault();
  if (passcodeInput.value === SECRET_PASSCODE) {
+  wrongAttempts = 0;
   passcodeInput.classList.remove('input-error');
   passcodeFeedback.textContent = 'Welcome to your surprise, Hetvi! ♡';
   passcodeFeedback.className = 'passcode-feedback success';
@@ -32,10 +35,11 @@ passcodeForm.addEventListener('submit', event => {
   document.body.classList.add('presentation-mode');
   showSlide(0);
  } else {
+  wrongAttempts += 1;
   passcodeFeedback.className = 'passcode-feedback';
   passcodeInput.classList.remove('input-error');
   void passcodeFeedback.offsetWidth;
-  passcodeFeedback.textContent = 'Hint: It is your birth year 😉';
+  passcodeFeedback.textContent = wrongAttempts === 1 ? "Think you're smart? Try again! 😏" : 'Hint: It is your birth year 😉';
   passcodeFeedback.className = 'passcode-feedback error';
   passcodeInput.classList.add('input-error');
   passcodeInput.value = ''; passcodeInput.focus();
@@ -80,12 +84,31 @@ document.addEventListener('keydown',event=>{
 
 // Animated candles & wish confetti celebration.
 const candleButtons = [...document.querySelectorAll('#candles .candle')];
+const wishBtn = document.getElementById('wish-btn');
 const wishMessage = document.getElementById('wish-message');
 const wishConfetti = document.getElementById('wish-confetti');
 const toFinalBtn = document.getElementById('to-final-btn');
 
+function allCandlesBlown(){
+ return candleButtons.every(b=>b.classList.contains('off'));
+}
+
+function showBlowWarning(){
+ wishMessage.className = '';
+ void wishMessage.offsetWidth;
+ wishMessage.textContent = 'First blow out all 3 candles! 🕯️💨';
+ wishMessage.className = 'blow-warning';
+ candleButtons.forEach(b=>{
+  if(!b.classList.contains('off')){
+   b.classList.remove('nudge');
+   void b.offsetWidth;
+   b.classList.add('nudge');
+  }
+ });
+}
+
 function launchConfetti(){
- const colors = ['#7184c7','#e89cb0','#ffd166','#9fb0ea','#78c2ad','#f5a6bb'];
+ const colors = ['#c45373','#e6c28b','#f2a7be','#d6a656','#f7d9e3','#a63f5d'];
  wishConfetti.innerHTML = '';
  for(let i=0;i<36;i++){
   const piece = document.createElement('span');
@@ -100,21 +123,40 @@ function launchConfetti(){
 
 function blowCandle(button){
  if(button.classList.contains('off')) return;
+ button.classList.remove('nudge');
  button.classList.add('off');
- if(candleButtons.every(b=>b.classList.contains('off'))){
-  wishMessage.textContent = 'Wish sent to the universe! ✨💗';
+ if(allCandlesBlown()){
+  wishMessage.className = '';
+  wishMessage.textContent = 'All candles blown! Now make your wish ✨💗';
+  wishBtn.classList.remove('awaiting-candles');
+  toFinalBtn.classList.remove('awaiting-candles');
   toFinalBtn.classList.add('pulse');
   launchConfetti();
+ } else {
+  const remaining = candleButtons.filter(b=>!b.classList.contains('off')).length;
+  wishMessage.className = '';
+  wishMessage.textContent = `Blow out ${remaining} more ${remaining === 1 ? 'candle' : 'candles'}! 🕯️`;
  }
 }
 
 candleButtons.forEach(button=>button.addEventListener('click',()=>blowCandle(button)));
-document.getElementById('wish-btn').addEventListener('click',()=>{
- candleButtons.forEach(button=>button.classList.add('off'));
+wishBtn.addEventListener('click',()=>{
+ if(!allCandlesBlown()){
+  showBlowWarning();
+  return;
+ }
+ wishMessage.className = '';
  wishMessage.textContent = 'May every beautiful thing find its way to you, Hetvi. Happy 22nd! 💖';
  document.querySelector('.cake-area').classList.add('wished');
  toFinalBtn.classList.add('pulse');
  launchConfetti();
+});
+toFinalBtn.addEventListener('click',()=>{
+ if(!allCandlesBlown()){
+  showBlowWarning();
+  return;
+ }
+ showSlide(4);
 });
 
 // Memory gallery lightbox preview.
