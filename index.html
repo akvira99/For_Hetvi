@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf1ff">
+  <title>For Hetvi · 22nd Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <div class="launch-countdown" id="launch-countdown">
+    <div class="launch-card">
+      <div class="lock-icon">✧</div><span class="eyebrow">SOMETHING SPECIAL IS ON ITS WAY</span>
+      <h1>For <em>Hetvi</em></h1><p>Your birthday surprise unlocks when 29 December begins.</p>
+      <div class="launch-timer timer"><div><strong id="launch-days">--</strong><small>DAYS</small></div><b>:</b><div><strong id="launch-hours">--</strong><small>HOURS</small></div><b>:</b><div><strong id="launch-minutes">--</strong><small>MINUTES</small></div><b>:</b><div><strong id="launch-seconds">--</strong><small>SECONDS</small></div></div>
+      <p class="launch-footnote">Come back at 12:00 AM on 29 December 2026 ♡</p>
+    </div>
+  </div>
+  <div class="passcode-screen" id="passcode-screen"><div class="lock-card"><div class="lock-icon">✦</div><span class="eyebrow">A LITTLE SURPRISE FOR YOU</span><h1>Hey, <em>Hetvi!</em></h1><p>This little world is just for you.<br>Enter our secret 4-digit passcode to open it.</p><form id="passcode-form"><input id="passcode-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Four digit passcode" required><button class="primary" type="submit">Unlock your surprise&nbsp; ♡</button></form><p class="passcode-feedback" id="passcode-feedback" aria-live="polite">A tiny secret between us ✨</p></div></div>
+  <div class="sparkles" aria-hidden="true"></div>
+  <nav><span class="brand">H<span>♥</span></span><div class="navlinks"><button type="button" data-slide="1">Memories</button><button type="button" data-slide="2">A little letter</button><button type="button" data-slide="3">Make a wish</button></div></nav>
+  <main>
+    <section class="hero presentation-slide active" id="home" data-slide-index="0">
+      <div class="eyebrow">A LITTLE WEBSITE MADE WITH LOVE</div>
+      <div class="hero-flower">✿</div>
+      <p class="script">To my favourite human</p>
+      <h1>Happy Birthday,<br><em>Hetvi!</em></h1>
+      <p class="hero-sub">22 looks beautiful on you. Here's a tiny corner of the internet, made just for you. ♡</p>
+      <div class="age-pill">TWENTY TWO · 29 DECEMBER 2026</div>
+      <button class="primary" type="button" data-go-slide="1">Open your little surprise <span>↗</span></button>
+      <div class="hero-note">your little birthday world ♡</div>
+      <div class="orbit orbit-one">✧</div><div class="orbit orbit-two">♡</div>
+    </section>
+<section class="section presentation-slide" id="memories" data-slide-index="1">
+      <div class="section-heading"><span class="eyebrow">LITTLE MOMENTS, BIG LOVE</span><h2>Our kind of <em>magic.</em></h2><p>A few snapshots of the memories I never want to forget.</p></div>
+      <div class="gallery" id="gallery">
+        <figure class="memory"><img src="assets/memories/Photo-1.jpg.jpeg" alt="Memory 01"><figcaption>Memory no. 01 <span>♡</span></figcaption></figure>
+        <figure class="memory"><img src="assets/memories/Photo-2.jpg.jpeg" alt="Memory 02"><figcaption>Memory no. 02 <span>♡</span></figcaption></figure>
+        <figure class="memory"><img src="assets/memories/Photo-3.jpg.jpeg" alt="Memory 03"><figcaption>Memory no. 03 <span>♡</span></figcaption></figure>
+        <figure class="memory"><img src="assets/memories/Photo-4.jpg.jpeg" alt="Memory 04"><figcaption>Memory no. 04 <span>♡</span></figcaption></figure>
+        <figure class="memory"><img src="assets/memories/Photo-5.jpg.jpeg" alt="Memory 05"><figcaption>Memory no. 05 <span>♡</span></figcaption></figure>
+        <figure class="memory"><img src="assets/memories/Photo-6.jpg.jpeg" alt="Memory 06"><figcaption>Memory no. 06 <span>♡</span></figcaption></figure>
+      </div>
+      <button class="story-icon-btn" type="button" data-go-slide="2" aria-label="Open your letter">
+        <span class="story-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 48" width="54" height="40" fill="none">
+            <rect x="2" y="4" width="60" height="40" rx="6" fill="#fffdfb" stroke="#5365a6" stroke-width="2.5"/>
+            <path d="M4 7l28 22L60 7" stroke="#5365a6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 23.5c-2.2-2.6-6.2-1.8-6.2 1.7 0 2.8 6.2 6.8 6.2 6.8s6.2-4 6.2-6.8c0-3.5-4-4.3-6.2-1.7z" fill="#d97f96"/>
+          </svg>
+        </span>
+        <span class="story-icon-label">Open your letter</span>
+      </button>
+    </section>
+    <section class="letter-wrap presentation-slide" id="letter" data-slide-index="2"><div class="letter">
+      <div class="letter-top">✿ &nbsp; A NOTE FOR YOU &nbsp; ✿</div><h2>Dear <em>Hetvi,</em></h2>
+      <p id="birthday-message">Happy 22nd birthday to one of the most special people in my life! I hope this new chapter brings you endless reasons to smile, beautiful surprises, exciting adventures and everything your heart has been wishing for.</p>
+      <p id="birthday-message-2">Thank you for all the laughs, the silly moments, the honest conversations and the memories that somehow become my favourite stories. Life is better with a friend like you in it. No matter where life takes us, I hope we keep making memories, cheering each other on and finding reasons to laugh.</p>
+      <p id="birthday-message-3">You deserve all the happiness in the world. Keep being your wonderful self. Here's to 22 and everything amazing waiting for you. ❤️</p>
+      <div class="signoff">With lots of love, <span>your best friend ♡</span></div>
+      <button class="story-icon-btn cake-icon-btn" type="button" data-go-slide="3" aria-label="Go to your birthday cake">
+        <span class="story-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+            <ellipse cx="32" cy="56" rx="24" ry="4" fill="#dce2f7"/>
+            <rect x="10" y="34" width="44" height="20" rx="5" fill="#9fb0ea" stroke="#5365a6" stroke-width="2.2"/>
+            <path d="M10 39c4 4 8 4 11 0s7 4 11 0 7 4 11 0 8 4 11 0" stroke="#fffdfb" stroke-width="3" stroke-linecap="round"/>
+            <rect x="18" y="21" width="28" height="14" rx="4" fill="#c7d1f7" stroke="#5365a6" stroke-width="2.2"/>
+            <rect x="29.5" y="10" width="5" height="11" rx="2" fill="#f7e3a1" stroke="#5365a6" stroke-width="1.6"/>
+            <path class="svg-flame" d="M32 2c2.8 3.2 3.4 5.8 0 7.6-3.4-1.8-2.8-4.4 0-7.6z" fill="#ff9f43"/>
+          </svg>
+        </span>
+        <span class="story-icon-label">Time for cake!</span>
+      </button>
+    </div></section>
+    <section class="wish-section section presentation-slide" id="wish" data-slide-index="3">
+      <div class="section-heading"><span class="eyebrow">A BIRTHDAY TRADITION</span><h2>Make a <em>wish.</em></h2><p>Close your eyes, make a wish and blow out the candles.</p></div>
+      <div class="cake-area">
+        <div class="wish-confetti" id="wish-confetti" aria-hidden="true"></div>
+        <div class="cake-stage">
+          <span class="cake-sparkle s1" aria-hidden="true">✦</span>
+          <span class="cake-sparkle s2" aria-hidden="true">✧</span>
+          <span class="cake-sparkle s3" aria-hidden="true">♡</span>
+          <div class="big-cake" role="img" aria-label="Animated birthday cake with three candles">
+            <div class="candles" id="candles">
+              <button type="button" class="candle c1" aria-label="Blow candle 1"><span class="flame"><span class="flame-inner"></span></span><span class="smoke"></span><span class="wick"></span><span class="wax"></span></button>
+              <button type="button" class="candle c2" aria-label="Blow candle 2"><span class="flame"><span class="flame-inner"></span></span><span class="smoke"></span><span class="wick"></span><span class="wax"></span></button>
+              <button type="button" class="candle c3" aria-label="Blow candle 3"><span class="flame"><span class="flame-inner"></span></span><span class="smoke"></span><span class="wick"></span><span class="wax"></span></button>
+            </div>
+            <div class="cake-tier top-tier">
+              <div class="icing"></div>
+              <div class="drip d1"></div><div class="drip d2"></div><div class="drip d3"></div><div class="drip d4"></div>
+              <div class="sprinkles"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="cake-tier bottom-tier">
+              <div class="icing"></div>
+              <div class="drip b1"></div><div class="drip b2"></div><div class="drip b3"></div><div class="drip b4"></div><div class="drip b5"></div>
+              <div class="ribbon"></div>
+              <div class="sprinkles s-bottom"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+        <p id="wish-message">Tap each candle to blow it out ✨</p>
+        <div class="wish-actions">
+          <button class="primary" type="button" id="wish-btn">Make my birthday wish ✨</button>
+          <button class="story-next-btn" type="button" data-go-slide="4" id="to-final-btn">One more thing <span>→</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="final-note presentation-slide" data-slide-index="4"><div class="big-heart">♡</div><p class="script">One more thing...</p><h2>The world is a little brighter<br>because <em>you're in it.</em></h2><p>Happy 22nd, Hetvi. Here's to your best year yet!</p><span class="confetti">✦　♡　✧　✿　♡　✦</span></section>
+  </main>
+  <div class="presentation-controls" id="presentation-controls"><button type="button" id="previous-slide" class="nav-arrow-btn" aria-label="Previous slide" title="Previous">←</button><span id="slide-indicator">01 / 05</span><button type="button" id="next-slide" class="nav-arrow-btn" aria-label="Next slide" title="Next">→</button></div>
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Memory photo preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">←</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">→</button>
+  </div>
+  <footer>MADE WITH ♡ FOR HETVI · 29.12.2026</footer>
+  <script src="script.js"></script>
+</body></html>
